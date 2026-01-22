@@ -46,7 +46,7 @@ const Table = ({works}) => {
             <label className="label">Work Description</label>
             <input name='description' type="text" className="input" placeholder="Description" />
 
-            <button className="btn btn-neutral mt-4">+</button>
+            <button className="btn btn-accent mt-4">+</button>
         </form>
 
          <div className="overflow-x-auto">
