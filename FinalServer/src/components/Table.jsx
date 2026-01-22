@@ -1,8 +1,9 @@
-import React from 'react';
+
 import WorkList from './Worklist';
 
 const Table = ({works}) => {
     // console.log(works)
+    
 
     const handleSubmit = e =>{
         e.preventDefault();
@@ -18,10 +19,20 @@ const Table = ({works}) => {
             body: JSON.stringify(data )
         })
         .then(res => res.json())
-        .then(data => {
-            console.log(data);
+        .then(newWork => {
+            console.log('Success:', newWork);
         });
         e.target.reset();
+    }
+
+    const handleDelete = (id) => {
+        fetch(`http://localhost:3000/todos/${id}`, {
+            method: 'DELETE',
+        })
+        .then(res => res.json())
+        .then(() => {
+            console.log('Deleted successfully');
+        });
     }
 
     return (
@@ -35,7 +46,7 @@ const Table = ({works}) => {
             <label className="label">Work Description</label>
             <input name='description' type="text" className="input" placeholder="Description" />
 
-            <button className="btn btn-neutral mt-4">Done</button>
+            <button className="btn btn-neutral mt-4">+</button>
         </form>
 
          <div className="overflow-x-auto">
@@ -51,7 +62,7 @@ const Table = ({works}) => {
                     </thead>
                     <tbody>
                         {
-                            works.map(work =><WorkList work={work} key={work._id}></WorkList>)
+                            works.map(work =><WorkList work={work} key={work._id} onDelete={handleDelete}></WorkList>)
                         }
 
                     </tbody>
