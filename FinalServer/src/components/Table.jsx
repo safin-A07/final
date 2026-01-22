@@ -30,12 +30,12 @@ const Table = ({works}) => {
             <legend className="fieldset-legend">TODO</legend>
 
             <label className="label">Work</label>
-            <input name='work' type="text" className="input" placeholder="Email" />
+            <input name='work' type="text" className="input" placeholder="Work" />
 
             <label className="label">Work Description</label>
-            <input name='description' type="text" className="input" placeholder="Password" />
+            <input name='description' type="text" className="input" placeholder="Description" />
 
-            <button className="btn btn-neutral mt-4">Submit</button>
+            <button className="btn btn-neutral mt-4">Done</button>
         </form>
 
          <div className="overflow-x-auto">
